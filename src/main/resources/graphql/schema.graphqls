@@ -1,0 +1,46 @@
+type Query {
+    getCars: [Vehicle]
+    getCarById(id: ID!): Vehicle
+    getCatalogue: [CarCatalogue]
+    getCatalogueById(id: ID!): CarCatalogue
+}
+
+type CarCatalogue {
+    id: ID!
+    vehicle: Vehicle!
+    readyStock: Boolean!
+    price: Float
+    stockQuantity: Int
+}
+
+type Vehicle {
+    id: ID!
+    name: String!
+    typeId: ID!
+    brandId: ID!
+    color: String
+    transmission: Transmission!
+    isElectric: Boolean!
+    brand: Brand
+    type: VehicleType,
+    catalogue: CarCatalogue
+}
+
+type Brand {
+    id: ID!
+    name: String!
+    country: String
+    establishedAt: String
+    vehicles: [Vehicle]
+}
+
+type VehicleType {
+    id: ID!
+    typeName: String!
+    vehicles: [Vehicle]
+}
+
+enum Transmission {
+    AT
+    MT
+}
